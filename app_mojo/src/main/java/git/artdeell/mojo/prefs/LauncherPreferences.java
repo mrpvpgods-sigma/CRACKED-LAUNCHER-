@@ -169,7 +169,7 @@ public class LauncherPreferences {
         if (is32BitsDevice()) return 696;
 
         if (deviceRam < 3064) return 936;
-        if (deviceRam < 4096) return 1280;
+        if (deviceRam < 4096) return 1600;
         if (deviceRam < 6144) return 1792;
         return 2048; //Default RAM allocation for 64 bits
     }
