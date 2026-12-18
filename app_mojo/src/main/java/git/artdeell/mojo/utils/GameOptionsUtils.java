@@ -48,7 +48,22 @@ public class GameOptionsUtils {
         if(fullscreen.equals("true")) MCOptionUtils.set("fullscreen", "false");
         else if(fullscreen.equals("1")) MCOptionUtils.set("fullscreen","0");
     }
+    private static void setDefault(String key, String value) {
+        if(MCOptionUtils.get(key) == null) MCOptionUtils.set(key, value);
+    }
 
+    private static void setLowDefaults() {
+        setDefault("renderDistance", "2");
+        setDefault("simulationDistance", "5");
+        setDefault("graphicsMode", "0");
+        setDefault("cloudStatus", "\"off\"");
+        setDefault("ao", "false");
+        setDefault("entityDistanceScaling", "0.5");
+        setDefault("particles", "2");
+        setDefault("biomeBlendRadius", "0");
+        setDefault("mipmapLevels", "0");
+        setDefault("enableVsync", "false");
+    }
     public static void fixOptions(boolean isLtw) {
         try {
             MCOptionUtils.load();
@@ -59,6 +74,7 @@ public class GameOptionsUtils {
         if(isLtw) fixDeathCloud();
         disableFullscreen();
         disableNarrator();
+        setLowDefaults();
 
         try {
             MCOptionUtils.save();
